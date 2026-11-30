@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BLIP-Live-Jev learns when a proactive streaming video assistant should respond using a dedicated Jev-style controller.">
+  <meta name="theme-color" content="#eef7ff">
+  <title>BLIP-Live-Jev — Learning when to speak</title>
+  <link rel="icon" href="assets/salesforce-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="BLIP-Live-Jev home">
+      <img src="assets/salesforce-logo.png" alt="" width="54" height="38">
+      <span><strong>BLIP-Live-Jev</strong><small>Salesforce AI Research</small></span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-nav>
+      <a href="#approach">Approach</a>
+      <a href="#results">Results</a>
+      <a href="#research">Research</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="eyebrow">Salesforce AI Research</div>
+      <h1>Learning <em>when</em> to speak.</h1>
+      <p class="dek">BLIP-Live-Jev separates response timing from answer generation, using a compact Jev-style controller to watch continuously and invoke a powerful answer model only when new evidence warrants a response.</p>
+
+      <div class="resource-row" aria-label="Research resources">
+        <span class="resource-link pending">Read the paper <small>coming soon</small></span>
+        <span class="resource-link pending" title="To be released">Code <small>coming soon</small></span>
+        <span class="resource-link pending" title="To be released">Models <small>coming soon</small></span>
+      </div>
+
+      <div class="authors" aria-label="Authors">
+        <a href="https://scholar.google.com/citations?user=K2WBZTwAAAAJ" target="_blank" rel="noopener noreferrer">Kanchana Ranasinghe</a>
+        <a href="https://scholar.google.com/citations?user=3agzZjYAAAAJ" target="_blank" rel="noopener noreferrer">Artemis Panagopoulou</a>
+        <a href="https://scholar.google.com/citations?user=sycHskQAAAAJ" target="_blank" rel="noopener noreferrer">Wenting Zhao</a>
+        <a href="https://scholar.google.com/citations?user=tS937l8AAAAJ" target="_blank" rel="noopener noreferrer">Shelby Heinecke</a>
+        <a href="https://scholar.google.com/citations?user=7NpTttkAAAAJ" target="_blank" rel="noopener noreferrer">Huan Wang</a>
+        <a href="https://scholar.google.com/citations?user=ImpbxLsAAAAJ" target="_blank" rel="noopener noreferrer">Silvio Savarese</a>
+        <a href="https://scholar.google.com/citations?user=U-Uzcs8AAAAJ" target="_blank" rel="noopener noreferrer">Honglu Zhou</a>
+      </div>
+    </section>
+
+    <section class="story" id="approach" aria-labelledby="story-title">
+      <div class="section-heading">
+        <span>01 / THE IDEA</span>
+        <h2 id="story-title">Watch everything.<br>Answer selectively.</h2>
+        <p>A standing request stays active as a stream unfolds. The selector reads causal video evidence, the request, and interaction history, then chooses one of three actions from raw learned scores.</p>
+      </div>
+
+      <div class="action-demo" data-action-demo>
+        <div class="demo-copy">
+          <p class="demo-query">“Let me know when the person starts pouring into the bottle.”</p>
+          <div class="action-readout" aria-live="polite">
+            <span class="action-dot" data-action-dot></span>
+            <div><small>Controller decision</small><strong data-action-label>Silence</strong><p data-action-copy>Wait for relevant evidence.</p></div>
+          </div>
+          <div class="timeline" role="group" aria-label="Choose a timestamp">
+            <button class="time-step active" type="button" data-action="silence" data-copy="Wait for relevant evidence."><span>01:25</span><i>Silence</i></button>
+            <button class="time-step" type="button" data-action="silence" data-copy="Evidence is still incomplete."><span>01:29</span><i>Silence</i></button>
+            <button class="time-step" type="button" data-action="response" data-copy="New evidence triggers the answer backend."><span>01:31</span><i>Response</i></button>
+            <button class="time-step" type="button" data-action="standby" data-copy="The event was already reported."><span>01:34</span><i>Standby</i></button>
+            <button class="time-step" type="button" data-action="silence" data-copy="No new relevant event is present."><span>01:39</span><i>Silence</i></button>
+          </div>
+        </div>
+        <figure class="paper-figure">
+          <a href="assets/teaser.webp"><img src="assets/teaser.webp" alt="A five-frame timeline: the controller remains silent, responds when pouring begins, enters standby while the event continues, then returns to silence." width="1800" height="930"></a>
+          <figcaption>The controller calls the frozen answer backend only for <strong>Response</strong>. Silence and Standby require no generation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-title">
+      <div class="section-heading light">
+        <span>02 / THE EVIDENCE</span>
+        <h2 id="results-title">More useful responses.<br>Far less inference.</h2>
+        <p>Across 14 tasks and three benchmarks, the learned selector improves the balance between interaction quality and cost.</p>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card featured">
+          <span class="metric-kicker">Local inference</span>
+          <strong>9.0×</strong>
+          <h3>faster on ProactiveVideoQA</h3>
+          <p>36.6 seconds per example with BLIP-Live-Jev + Qwen3.5-A3B, down from 328 seconds for the Qwen-only baseline.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-kicker">API efficiency</span>
+          <strong>96.6%</strong>
+          <h3>fewer Gemini tokens</h3>
+          <p>Token use falls from 1.59B to 53.4M while mean PAUC-F rises from 26.35 to 45.11.</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-kicker">API efficiency</span>
+          <strong>95.3%</strong>
+          <h3>fewer GPT tokens</h3>
+          <p>Token use falls from 205.4M to 9.7M while mean PAUC-F rises from 42.03 to 44.00.</p>
+        </article>
+      </div>
+
+      <div class="result-detail efficiency-detail">
+        <div class="efficiency-intro">
+          <h3>Efficiency without a quality tradeoff.</h3>
+          <p>BLIP-Live-Jev moves results up and left: higher interaction quality with less compute or fewer API tokens. PAUC-F rewards both quality-weighted timeliness and useful-fire precision.</p>
+        </div>
+
+        <div class="efficiency-plots">
+          <figure class="plot-card">
+            <figcaption><strong>Faster local inference</strong></figcaption>
+            <svg class="native-plot" viewBox="0 0 560 410" role="img" aria-labelledby="latency-title latency-desc">
+              <title id="latency-title">Local inference time and mean PAUC-F</title>
+              <desc id="latency-desc">BLIP-Live-Jev reduces ProactiveVideoQA inference from 328 to 36.6 seconds while PAUC-F rises from 42.94 to 45.05. On ESTP-Bench, time falls from 638 to 80.7 seconds while PAUC-F rises from 26.20 to 28.99.</desc>
+              <g class="plot-grid">
+                <path d="M70 52H530M70 122H530M70 192H530M70 262H530M70 332H530"/>
+                <path d="M70 52V332M185 52V332M300 52V332M415 52V332M530 52V332"/>
+              </g>
+              <g class="plot-axis">
+                <path d="M70 42V332H536"/>
+                <text x="58" y="336">25</text><text x="58" y="266">30</text><text x="58" y="196">35</text><text x="58" y="126">40</text><text x="58" y="56">45</text>
+                <text x="70" y="360">0</text><text x="185" y="360">175</text><text x="300" y="360">350</text><text x="415" y="360">525</text><text x="520" y="360">700s</text>
+                <text class="y-label" transform="translate(20 250) rotate(-90)">Mean PAUC-F (ω = 0.5) ↑</text>
+                <text class="x-label" x="300" y="397">Inference time per example (seconds) ↓</text>
+              </g>
+              <g class="plot-series qwen-series">
+                <path class="plot-arrow" d="M286 82L113 56" marker-end="url(#arrow-qwen)"/>
+                <circle class="baseline-point" cx="286" cy="82" r="9"/><circle class="ours-point" cx="94" cy="53" r="9"/>
+                <text x="170" y="105">ProactiveVideoQA</text>
+                <path class="plot-arrow alt" d="M489 317L141 280" marker-end="url(#arrow-estp)"/>
+                <circle class="baseline-point alt" cx="489" cy="317" r="9"/><circle class="ours-point alt" cx="123" cy="278" r="9"/>
+                <text class="alt-label" x="245" y="268">ESTP-Bench Explicit</text>
+              </g>
+              <defs>
+                <marker id="arrow-qwen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker>
+                <marker id="arrow-estp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker>
+              </defs>
+            </svg>
+            <div class="plot-legend"><span><i class="ring qwen"></i>Backend only</span><span><i class="dot qwen"></i>BLIP-Live-Jev</span></div>
+          </figure>
+
+          <figure class="plot-card">
+            <figcaption><strong>Lower API token use</strong></figcaption>
+            <svg class="native-plot" viewBox="0 0 560 410" role="img" aria-labelledby="tokens-title tokens-desc">
+              <title id="tokens-title">API token consumption and mean PAUC-F</title>
+              <desc id="tokens-desc">BLIP-Live-Jev reduces GPT token use from 205.4 million to 9.7 million while PAUC-F rises from 42.03 to 44.00. Gemini token use falls from 1.59 billion to 53.4 million while PAUC-F rises from 26.35 to 45.11.</desc>
+              <g class="plot-grid">
+                <path d="M70 52H530M70 122H530M70 192H530M70 262H530M70 332H530"/>
+                <path d="M95 52V332M230 52V332M365 52V332M429 52V332"/>
+              </g>
+              <g class="plot-axis">
+                <path d="M70 42V332H536"/>
+                <text x="58" y="336">25</text><text x="58" y="266">30</text><text x="58" y="196">35</text><text x="58" y="126">40</text><text x="58" y="56">45</text>
+                <text x="76" y="360">10M</text><text x="211" y="360">100M</text><text x="348" y="360">1B</text><text x="429" y="360">3B</text>
+                <text class="y-label" transform="translate(20 250) rotate(-90)">Mean PAUC-F (ω = 0.5) ↑</text>
+                <text class="x-label" x="300" y="397">Total token consumption ↓ (log scale)</text>
+              </g>
+              <g class="plot-series api-series">
+                <path class="plot-arrow gpt" d="M273 94L112 69" marker-end="url(#arrow-gpt)"/>
+                <circle class="baseline-point gpt" cx="273" cy="94" r="9"/><circle class="ours-point gpt" cx="94" cy="66" r="9"/>
+                <text class="gpt-label" x="115" y="113">GPT-5.6-Sol</text>
+                <path class="plot-arrow gemini" d="M392 313L204 65" marker-end="url(#arrow-gemini)"/>
+                <circle class="baseline-point gemini" cx="392" cy="313" r="9"/><circle class="ours-point gemini" cx="193" cy="50" r="9"/>
+                <text class="gemini-label" x="310" y="140">Gemini-3.8-Flash</text>
+              </g>
+              <defs>
+                <marker id="arrow-gpt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker>
+                <marker id="arrow-gemini" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker>
+              </defs>
+            </svg>
+            <div class="plot-legend"><span><i class="ring api"></i>Backend only</span><span><i class="dot api"></i>BLIP-Live-Jev</span></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <span>03 / THE FRAMEWORK</span>
+        <h2 id="research-title">Learn the decision.<br>Keep answers modular.</h2>
+        <p>A 2B selector scores Silence, Standby, and Response in one decoder pass. Only Response invokes the frozen generator; actual answers then enter future interaction history.</p>
+      </div>
+      <figure class="method-figure">
+        <a href="assets/method.webp"><img src="assets/method.webp" alt="BLIP-Live-Jev method diagram showing causal streaming inference and supervised learning followed by whole-episode reinforcement learning." width="1800" height="888" loading="lazy"></a>
+        <figcaption>Supervised learning establishes the action semantics. Whole-episode RLOO then refines the selector over complete causal interactions up to 300 seconds.</figcaption>
+      </figure>
+
+      <div class="principles">
+        <article><span>01</span><h3>Contextual action selection</h3><p>A learned pointer compares contextual states for three explicit actions—without decoding action strings.</p></article>
+        <article><span>02</span><h3>Whole-episode learning</h3><p>Rollouts retain the controller’s own decisions and actual generated answers, capturing their downstream effects.</p></article>
+        <article><span>03</span><h3>Raw learned decisions</h3><p>Evaluation takes the direct argmax of learned action scores: no offsets, margins, thresholds, calibration, or cooldowns.</p></article>
+      </div>
+
+    </section>
+
+    <section class="citation" aria-labelledby="citation-title">
+      <div>
+        <span class="mini-label">Research preview</span>
+        <h2 id="citation-title">BLIP-Live-Jev</h2>
+        <p>Learning Jev-Style Response Decision Controller for Proactive Streaming Video Assistance.</p>
+      </div>
+      <button type="button" data-copy-citation>Copy BibTeX</button>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top">
+      <img src="assets/salesforce-logo.png" alt="" width="48" height="34">
+      <span><strong>BLIP-Live-Jev</strong><small>Salesforce AI Research</small></span>
+    </a>
+    <p>December 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
