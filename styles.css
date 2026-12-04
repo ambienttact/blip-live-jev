@@ -45,6 +45,9 @@ button { font: inherit; }
 .site-nav a { position: relative; padding: .8rem 0; text-decoration: none; font-weight: 700; font-size: .83rem; }
 .site-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: .45rem; height: 2px; background: var(--blue); transition: right .2s ease; }
 .site-nav a:hover::after, .site-nav a:focus-visible::after { right: 0; }
+.site-nav .family-link { padding: .65rem 1rem; border: 1px solid #c8dfef; border-radius: 999px; background: var(--sky); }
+.site-nav .family-link::after { display: none; }
+.site-nav .family-link:hover, .site-nav .family-link:focus-visible { background: #dceefd; }
 .menu-button { display: none; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 999px; padding: .45rem .8rem; font-weight: 700; }
 
 .hero {
