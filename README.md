@@ -23,6 +23,9 @@ Then open <http://localhost:8000>.
 ├── script.js
 ├── README.md
 └── assets/
+    ├── blip-live-jev-overview.mp4
+    ├── blip-live-jev-overview-poster.jpg
+    ├── blip-live-jev-overview.vtt
     ├── method.webp
     ├── salesforce-logo.png
     └── teaser.webp
@@ -33,6 +36,7 @@ Then open <http://localhost:8000>.
 - Paper, code, and model resources are intentionally marked **coming soon** until public destinations are available. Replace those spans in `index.html` with anchors when URLs are ready.
 - Quantitative claims and author names are taken from the paper source in `pace-clm/paper/main.tex` and its result tables.
 - The efficiency plots are native, accessible SVG figures rendered directly in `index.html` from the paper's latency and token-efficiency values.
+- The overview video is stored locally in `assets/` and includes an English WebVTT caption track.
 - The website explicitly describes evaluation as raw learned argmax decisions without score offsets, margins, thresholds, calibration, or cooldowns.
 
 ## Deploy with GitHub Pages

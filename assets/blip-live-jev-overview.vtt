@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.200 --> 00:06.890
+BLIP-Live made video assistants proactive. BLIP-Live-Jev separates the decision to answer from answer generation.
+
+00:07.310 --> 00:12.000
+BLIP-Live provides the data, metric, harness, and streaming training foundation.
+
+00:12.450 --> 00:18.440
+Running a full answer model at every observation wastes computation when most moments need silence.
+
+00:19.560 --> 00:26.430
+A lightweight controller chooses Silence, Standby, or Response. Only Response wakes the frozen answer backend.
+
+00:27.650 --> 00:34.940
+It waits, responds when pouring begins, then returns to Standby. One useful answer replaces repeated generation.
+
+00:35.450 --> 00:45.490
+Supervision initializes the controller. Complete video rollouts and episode-level PAUC-F refine its response schedule. The answer model stays frozen.
+
+00:45.890 --> 00:55.500
+Across Qwen, GPT, and Gemini: up to nine times faster local inference and ninety-six percent fewer tokens, with better interaction quality.
+
+00:55.900 --> 00:59.800
+BLIP-Live-Jev. Continuous perception, selective generation.
