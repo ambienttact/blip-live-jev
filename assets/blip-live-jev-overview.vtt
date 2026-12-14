@@ -1,25 +1,25 @@
 WEBVTT
 
-00:00.200 --> 00:06.890
-BLIP-Live made video assistants proactive. BLIP-Live-Jev separates the decision to answer from answer generation.
+00:00.463 --> 00:06.872
+Ask a video assistant to notify you when pouring begins. It should watch constantly, but speak once.
 
-00:07.310 --> 00:12.000
-BLIP-Live provides the data, metric, harness, and streaming training foundation.
+00:07.992 --> 00:14.633
+Meet BLIP-Live-Jev, the newest BLIP-Live family member: a small model deciding when a larger one should speak.
 
-00:12.450 --> 00:18.440
-Running a full answer model at every observation wastes computation when most moments need silence.
+00:15.781 --> 00:21.122
+Without it, a full answer model runs every time, even when silence is right.
 
-00:19.560 --> 00:26.430
-A lightweight controller chooses Silence, Standby, or Response. Only Response wakes the frozen answer backend.
+00:22.056 --> 00:28.512
+The controller chooses Silence, Standby, or Response. Only Response wakes the answer model.
 
-00:27.650 --> 00:34.940
-It waits, responds when pouring begins, then returns to Standby. One useful answer replaces repeated generation.
+00:29.917 --> 00:35.629
+It waits, responds when pouring begins, then returns to Standby without repeating itself.
 
-00:35.450 --> 00:45.490
-Supervision initializes the controller. Complete video rollouts and episode-level PAUC-F refine its response schedule. The answer model stays frozen.
+00:36.800 --> 00:45.345
+Across Qwen, GPT, and Gemini: up to nine times faster inference and ninety-six percent fewer tokens, with better interactions.
 
-00:45.890 --> 00:55.500
-Across Qwen, GPT, and Gemini: up to nine times faster local inference and ninety-six percent fewer tokens, with better interaction quality.
+00:45.734 --> 00:54.140
+From field service and manufacturing to training, accessibility, and wearables, assistants can watch continuously and interrupt rarely.
 
-00:55.900 --> 00:59.800
-BLIP-Live-Jev. Continuous perception, selective generation.
+00:54.420 --> 00:59.900
+Let a compact model watch continuously. Save the largest model for moments that need it.
