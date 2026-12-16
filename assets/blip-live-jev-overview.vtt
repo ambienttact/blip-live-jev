@@ -1,25 +1,44 @@
 WEBVTT
 
-00:00.463 --> 00:06.872
-Ask a video assistant to notify you when pouring begins. It should watch constantly, but speak once.
+00:00.250 --> 00:03.290
+Ask a video assistant to notify you when pouring begins.
 
-00:07.992 --> 00:14.633
-Meet BLIP-Live-Jev, the newest BLIP-Live family member: a small model deciding when a larger one should speak.
+00:03.610 --> 00:06.270
+It should watch constantly, but speak once.
 
-00:15.781 --> 00:21.122
-Without it, a full answer model runs every time, even when silence is right.
+00:07.090 --> 00:10.350
+Meet BLIP-Live-Jev, the newest BLIP-Live family member,
 
-00:22.056 --> 00:28.512
-The controller chooses Silence, Standby, or Response. Only Response wakes the answer model.
+00:10.510 --> 00:13.430
+a small model deciding when a larger one should speak.
 
-00:29.917 --> 00:35.629
-It waits, responds when pouring begins, then returns to Standby without repeating itself.
+00:13.750 --> 00:18.610
+Without it, a full answer model runs every time,
+even when silence is right.
 
-00:36.800 --> 00:45.345
-Across Qwen, GPT, and Gemini: up to nine times faster inference and ninety-six percent fewer tokens, with better interactions.
+00:18.870 --> 00:22.150
+The controller chooses Silence, Standby, or Response.
 
-00:45.734 --> 00:54.140
-From field service and manufacturing to training, accessibility, and wearables, assistants can watch continuously and interrupt rarely.
+00:22.490 --> 00:24.810
+Only Response wakes the answer model.
 
-00:54.420 --> 00:59.900
-Let a compact model watch continuously. Save the largest model for moments that need it.
+00:24.810 --> 00:30.650
+It waits, responds when pouring begins,
+then returns to Standby without repeating itself.
+
+00:31.010 --> 00:39.530
+Across Qwen, GPT, and Gemini, up to nine times faster
+inference and 96% fewer tokens, with better interactions.
+
+00:39.990 --> 00:44.670
+From field service and manufacturing
+to training, accessibility, and wearables,
+
+00:44.910 --> 00:48.570
+assistants can watch continuously and interrupt rarely.
+
+00:48.910 --> 00:51.010
+Let a compact model watch continuously.
+
+00:51.410 --> 00:53.970
+Save the largest model for moments that need it.
